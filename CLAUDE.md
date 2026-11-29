@@ -79,17 +79,38 @@ approves them. Don't include secrets or personal details.
 - Check for duplicates before creating an issue. Create epics first, then tasks
   in dependency order so the issue numbers exist.
 
-With `gh` 2.94 or later, after approval:
+After approval, use REST through `gh api`. Cloud sessions block GitHub's GraphQL
+API, so commands such as `gh issue` and `gh pr` fail there. If `gh api` isn't
+available, use the session's GitHub tools.
 
 ```bash
-gh issue create --title "..." --body-file epic.md --label epic
-gh issue create --title "..." --body-file task.md --label scene --parent 10 --blocked-by 11
+R=repos/alrokosz/portfolio
+
+# Create an issue. This prints its number and its id, which are different.
+gh api -X POST $R/issues -f title="..." -F body=@/tmp/task.md \
+  -f 'labels[]=scene' --jq '{number, id}'
+
+# Get an existing issue's id.
+gh api $R/issues/11 --jq .id
+
+# Make an issue a sub-issue of #10. Use the sub-issue's id, not its number.
+gh api -X POST $R/issues/10/sub_issues -F sub_issue_id=CHILD_ID
+
+# Mark #12 as blocked by another issue. Use the blocker's id, not its number.
+gh api -X POST $R/issues/12/dependencies/blocked_by -F issue_id=BLOCKER_ID
+
+# Read an issue's sub-issues, parent, and blockers. No parent returns a 404.
+gh api --paginate $R/issues/10/sub_issues --jq '.[] | [.number, .state, .title]'
+gh api $R/issues/12/parent --jq '[.number, .state, .title]'
+gh api --paginate $R/issues/12/dependencies/blocked_by --jq '.[] | [.number, .state, .title]'
 ```
 
-Here, `epic.md` and `task.md` are temporary files with the finished text, not
-the templates. Leave out the template's front matter, and don't commit them. If
-`gh` isn't available, use the session's GitHub tools. If those can't set parent
-or blocked-by links, say which links are missing.
+Write issue text to a temporary file outside the repo, using the matching
+template without its front matter. After creating issues, read the links back
+to check them. If any can't be set, say which ones are missing. If a create
+request fails or times out, check whether the issue exists before trying again.
+
+Use REST for PRs too: `POST $R/pulls` with `title`, `head`, `base`, and `body`.
 
 ## Working on a ticket
 
