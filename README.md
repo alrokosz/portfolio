@@ -60,7 +60,11 @@ The Podcast Recaps tab on the monitor runs the app's real UI on sample data.
 
 ## Deploy
 
-Push to GitHub, import the repo at vercel.com/new, then add your domain under Project → Settings → Domains.
+- Merging into `main` updates its Vercel preview, not the live site.
+- To release, open a PR from `main` to `production` and merge it with a merge commit. Vercel then
+  builds `production` and updates [www.alexrokosz.com](https://www.alexrokosz.com).
+
+In Vercel, the production branch is set under Project → Settings → Environments → Production.
 
 ## License
 
