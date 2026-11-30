@@ -1,8 +1,8 @@
 "use client";
 
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import { useEffect, useState } from "react";
+import { KeycapAnchor, KeycapButton, KeycapLink } from "@/components/Keycap";
 import { site } from "@/content/site";
 import type { ViewId } from "./layout";
 
@@ -61,31 +61,33 @@ export function DeskExperience() {
             {hints[view]}
           </p>
         </div>
-        <Link
+        <KeycapLink
           href="/simple"
-          className={`pointer-events-auto shrink-0 rounded-full bg-black/55 px-4 py-2 text-sm text-white backdrop-blur hover:bg-black/75 ${focusRing}`}
+          className={`pointer-events-auto ${focusRing}`}
         >
           Simple version
-        </Link>
+        </KeycapLink>
       </div>
 
       {view !== "seated" && (
-        <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center gap-3 p-4 sm:p-6">
-          <button
+        <div className="absolute inset-x-0 bottom-0 z-20 flex flex-wrap justify-center gap-4 p-4 sm:p-6">
+          <KeycapButton
             onClick={() => setView("seated")}
-            className={`rounded-full bg-black/65 px-5 py-2.5 text-sm text-white backdrop-blur hover:bg-black/80 ${focusRing}`}
+            className={focusRing}
           >
-            ← Back to desk <span className="text-white/50">(Esc)</span>
-          </button>
+            ← Back to desk{" "}
+            <span className="hidden text-muted sm:inline">(Esc)</span>
+          </KeycapButton>
           {view === "resume" && (
-            <a
+            <KeycapAnchor
+              variant="main"
               href={site.links.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className={`rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover ${focusRing}`}
+              className={focusRing}
             >
               Download PDF
-            </a>
+            </KeycapAnchor>
           )}
         </div>
       )}
