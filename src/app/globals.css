@@ -1,23 +1,17 @@
 @import "tailwindcss";
 
 :root {
-  --background: #faf7f2;
-  --foreground: #1f1b16;
-  --muted: #6b6258;
-  --accent: #c2410c;
-  --card: #ffffff;
-  --border: #e7e0d6;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #15130f;
-    --foreground: #f2ede6;
-    --muted: #a39a8f;
-    --accent: #fb923c;
-    --card: #1e1b16;
-    --border: #2e2a23;
-  }
+  /* The site is always dark, whatever the visitor's system setting. */
+  color-scheme: dark;
+  --background: #151b1f;
+  --foreground: #ffffff;
+  --muted: #a2a2a2;
+  --accent: #d4dde2;
+  --accent-hover: #ffffff;
+  --on-accent: #1c262c; /* text on accent and accent-hover */
+  --focus: #d4dde2;
+  --card: #1e262b;
+  --border: #5c7e8f;
 }
 
 @theme inline {
@@ -25,6 +19,9 @@
   --color-foreground: var(--foreground);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-focus: var(--focus);
   --color-card: var(--card);
   --color-border: var(--border);
   --font-sans: var(--font-geist-sans);
@@ -34,4 +31,11 @@
 body {
   background: var(--background);
   color: var(--foreground);
+}
+
+@layer base {
+  :focus-visible {
+    outline: 2px solid var(--focus);
+    outline-offset: 3px;
+  }
 }

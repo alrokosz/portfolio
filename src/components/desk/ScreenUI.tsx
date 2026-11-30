@@ -50,7 +50,7 @@ export function ScreenUI() {
           <button
             key={t.id}
             onClick={() => open(t.id)}
-            className={`h-full max-w-60 truncate rounded-t-lg px-4 text-left text-sm transition ${
+            className={`h-full max-w-60 truncate rounded-t-lg px-4 text-left text-sm transition focus-visible:-outline-offset-2 ${
               t.id === active
                 ? "bg-[#202124] text-white"
                 : "text-[#9aa0a6] hover:bg-[#35363a]"
@@ -77,7 +77,7 @@ export function ScreenUI() {
           <DemoPage key={p.name} project={p} hidden={p.name !== active} />
         ))}
       {!project?.demo && (
-        <div className="flex-1 overflow-y-auto px-14 py-10">
+        <div className="flex-1 overflow-y-auto bg-background px-14 py-10 text-foreground">
           {project ? <ProjectPage project={project} /> : <AboutPage />}
         </div>
       )}
@@ -89,18 +89,18 @@ export function ScreenUI() {
 function DemoPage({ project, hidden }: { project: Project; hidden: boolean }) {
   return (
     <div className={hidden ? "hidden" : "flex min-h-0 flex-1 flex-col"}>
-      <div className="flex items-center gap-4 border-b border-[#3c4043] bg-[#292a2d] px-4 py-2 text-sm">
-        <span className="rounded-full bg-[#fb923c] px-2 py-0.5 text-xs font-semibold text-black">
+      <div className="flex items-center gap-4 border-b border-border bg-card px-4 py-2 text-sm">
+        <span className="rounded-full bg-accent px-2 py-0.5 text-xs font-semibold text-on-accent">
           Live demo
         </span>
-        <p className="min-w-0 flex-1 truncate text-[#bdc1c6]">
+        <p className="min-w-0 flex-1 truncate text-muted">
           {project.description}
         </p>
         <a
           href={project.demo}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 text-[#fb923c] hover:underline"
+          className="shrink-0 text-accent hover:text-accent-hover hover:underline"
         >
           Full screen ↗
         </a>
@@ -108,7 +108,7 @@ function DemoPage({ project, hidden }: { project: Project; hidden: boolean }) {
           href={project.href}
           target="_blank"
           rel="noopener noreferrer"
-          className="shrink-0 text-[#fb923c] hover:underline"
+          className="shrink-0 text-accent hover:text-accent-hover hover:underline"
         >
           GitHub ↗
         </a>
@@ -116,7 +116,8 @@ function DemoPage({ project, hidden }: { project: Project; hidden: boolean }) {
       <iframe
         src={project.demo}
         title={`${project.name} demo`}
-        className="min-h-0 w-full flex-1 bg-white"
+        // Keeps the demo on the visitor's own light or dark setting.
+        className="min-h-0 w-full flex-1 bg-white scheme-light-dark"
         allow="clipboard-write"
       />
     </div>
@@ -130,14 +131,14 @@ function ProjectPage({ project }: { project: Project }) {
         <h1 className="text-4xl font-semibold tracking-tight">
           {project.name}
         </h1>
-        <p className="mt-5 text-xl leading-relaxed text-[#bdc1c6]">
+        <p className="mt-5 text-xl leading-relaxed text-muted">
           {project.description}
         </p>
         <ul className="mt-6 flex flex-wrap gap-2">
           {project.tech.map((t) => (
             <li
               key={t}
-              className="rounded-full border border-[#5f6368] px-3 py-1 font-mono text-sm text-[#bdc1c6]"
+              className="rounded-full border border-border px-3 py-1 font-mono text-sm text-muted"
             >
               {t}
             </li>
@@ -151,7 +152,7 @@ function ProjectPage({ project }: { project: Project }) {
               href={project.app}
               target="_blank"
               rel="noopener"
-              className="inline-block rounded-full bg-[#fb923c] px-6 py-3 text-lg font-medium text-black hover:opacity-90"
+              className="inline-block rounded-full bg-accent px-6 py-3 text-lg font-medium text-on-accent hover:bg-accent-hover"
             >
               Open {project.name} ↗
             </a>
@@ -163,8 +164,8 @@ function ProjectPage({ project }: { project: Project }) {
               rel="noopener noreferrer"
               className={
                 project.app
-                  ? "inline-block rounded-full border border-[#5f6368] px-6 py-3 text-lg hover:border-[#fb923c] hover:text-[#fb923c]"
-                  : "inline-block rounded-full bg-[#fb923c] px-6 py-3 text-lg font-medium text-black hover:opacity-90"
+                  ? "inline-block rounded-full border border-muted px-6 py-3 text-lg hover:border-accent hover:bg-card"
+                  : "inline-block rounded-full bg-accent px-6 py-3 text-lg font-medium text-on-accent hover:bg-accent-hover"
               }
             >
               View on GitHub ↗
@@ -177,7 +178,7 @@ function ProjectPage({ project }: { project: Project }) {
         <img
           src={project.image}
           alt=""
-          className="w-[480px] self-start rounded-lg border border-[#3c4043]"
+          className="w-[480px] self-start rounded-lg border border-border"
         />
       )}
     </article>
@@ -187,12 +188,12 @@ function ProjectPage({ project }: { project: Project }) {
 function AboutPage() {
   return (
     <article className="max-w-3xl">
-      <p className="font-mono text-sm text-[#9aa0a6]">{site.location}</p>
+      <p className="font-mono text-sm text-muted">{site.location}</p>
       <h1 className="mt-2 text-5xl font-semibold tracking-tight">
         {site.name}
       </h1>
-      <p className="mt-3 text-2xl text-[#fb923c]">{site.role}</p>
-      <div className="mt-6 flex flex-col gap-4 text-xl leading-relaxed text-[#bdc1c6]">
+      <p className="mt-3 text-2xl text-accent">{site.role}</p>
+      <div className="mt-6 flex flex-col gap-4 text-xl leading-relaxed text-muted">
         {site.about.map((p) => (
           <p key={p}>{p}</p>
         ))}
@@ -208,13 +209,13 @@ function AboutPage() {
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-[#5f6368] px-5 py-2 hover:border-[#fb923c] hover:text-[#fb923c]"
+            className="rounded-full border border-muted px-5 py-2 hover:border-accent hover:bg-card"
           >
             {label}
           </a>
         ))}
       </div>
-      <p className="mt-10 text-base text-[#9aa0a6]">
+      <p className="mt-10 text-base text-muted">
         My projects are in the tabs above. My resume is the paper on the desk.
       </p>
     </article>
