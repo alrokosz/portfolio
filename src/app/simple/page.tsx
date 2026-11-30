@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { KeycapAnchor, KeycapLink } from "@/components/Keycap";
 import { site } from "@/content/site";
 
 export default function Home() {
@@ -12,25 +12,14 @@ export default function Home() {
         <p className="text-xl text-muted">
           {site.role}. {site.tagline}
         </p>
-        <nav className="flex flex-wrap gap-3 text-sm">
-          <Link
-            href="/"
-            className="rounded-full bg-accent px-4 py-2 font-medium text-white transition hover:opacity-90"
-          >
+        <nav className="flex flex-wrap gap-4">
+          <KeycapLink href="/" variant="main">
             Sit at my desk
-          </Link>
-          <a href={site.links.resume} className={pill}>
-            Resume
-          </a>
-          <a href={site.links.github} className={pill}>
-            GitHub
-          </a>
-          <a href={site.links.linkedin} className={pill}>
-            LinkedIn
-          </a>
-          <a href={`mailto:${site.links.email}`} className={pill}>
-            Email
-          </a>
+          </KeycapLink>
+          <KeycapAnchor href={site.links.resume}>Resume</KeycapAnchor>
+          <KeycapAnchor href={site.links.github}>GitHub</KeycapAnchor>
+          <KeycapAnchor href={site.links.linkedin}>LinkedIn</KeycapAnchor>
+          <KeycapAnchor href={`mailto:${site.links.email}`}>Email</KeycapAnchor>
         </nav>
       </header>
 
@@ -64,7 +53,7 @@ export default function Home() {
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-lg font-medium">
                   {project.href ? (
-                    <a href={project.href} className="hover:text-accent">
+                    <a href={project.href} className="underline-offset-4 hover:underline">
                       {project.name} ↗
                     </a>
                   ) : (
@@ -76,7 +65,7 @@ export default function Home() {
               {(project.app ?? project.demo) && (
                 <a
                   href={project.app ?? project.demo}
-                  className="mt-3 inline-block text-sm font-medium text-accent underline underline-offset-4"
+                  className="mt-3 inline-block text-sm font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
                 >
                   {project.app ? `Open ${project.name} →` : "Try the live demo →"}
                 </a>
@@ -105,7 +94,7 @@ export default function Home() {
           The best way to reach me is{" "}
           <a
             href={`mailto:${site.links.email}`}
-            className="text-accent underline underline-offset-4"
+            className="text-accent underline underline-offset-4 hover:text-accent-hover"
           >
             {site.links.email}
           </a>
@@ -119,9 +108,6 @@ export default function Home() {
     </main>
   );
 }
-
-const pill =
-  "rounded-full border border-border px-4 py-2 transition hover:border-accent hover:text-accent";
 
 function Section({
   title,

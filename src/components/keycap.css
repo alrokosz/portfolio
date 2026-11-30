@@ -1,0 +1,105 @@
+/*
+ * Buttons that look like keyboard keys.
+ *
+ * .keycap is the link or button. It never moves, so the click area, focus outline
+ * and everything around it stay put. .keycap-cap is the part that gets pressed: its
+ * borders are the key's sloped sides. .keycap-top is the surface with the label.
+ *
+ * Sizes are multiples of --u, so large keys keep the same proportions.
+ */
+.keycap {
+  --u: 1px;
+  display: inline-block;
+  flex-shrink: 0;
+  height: calc(48 * var(--u));
+  border-radius: calc(8 * var(--u));
+  font-size: calc(14 * var(--u));
+  font-weight: 500;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.keycap-large {
+  --u: 1.25px;
+}
+
+.keycap-main {
+  --text: var(--on-accent);
+  --top: linear-gradient(#cbd6dc, #dde5e9);
+  --top-hover: linear-gradient(#f1f5f7, #ffffff);
+  --top-pressed: linear-gradient(#abbbc4, #bbc9d0);
+  --sides: #eef3f5 #86a0ad #5c7e8f #9fb4bf;
+  --base: #93aab6;
+  --highlight: rgb(255 255 255 / 0.6);
+}
+
+.keycap-secondary {
+  --text: var(--foreground);
+  --top: linear-gradient(#1a2126, #222b31);
+  --top-hover: linear-gradient(#242f36, #2c3940);
+  --top-pressed: linear-gradient(#12171a, #181e22);
+  --sides: #6f8e9d #384b56 #5c7e8f #425865;
+  --base: #3c505c;
+  --highlight: rgb(255 255 255 / 0.1);
+}
+
+.keycap-cap {
+  display: block;
+  border-style: solid;
+  border-width: calc(2 * var(--u)) calc(5 * var(--u)) calc(7 * var(--u));
+  border-color: var(--sides);
+  border-radius: calc(8 * var(--u));
+  background: var(--base);
+  box-shadow: 0 3px 5px rgb(0 0 0 / 0.4);
+}
+
+.keycap-top {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4em;
+  height: calc(39 * var(--u));
+  padding: 0 calc(18 * var(--u));
+  border-radius: calc(7 * var(--u));
+  background: var(--top);
+  box-shadow: inset 0 1px 0 var(--highlight);
+  color: var(--text);
+}
+
+/* Touchscreens can leave hover styles on after a tap. */
+@media (hover: hover) {
+  .keycap:hover .keycap-top {
+    background: var(--top-hover);
+  }
+}
+
+.keycap[data-pressed] .keycap-top {
+  background: var(--top-pressed);
+}
+
+.keycap[data-pressed] .keycap-cap {
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.4);
+}
+
+/* The shadow would darken the focus outline. */
+.keycap:focus-visible .keycap-cap {
+  box-shadow: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .keycap-cap {
+    transition:
+      transform 80ms ease-out,
+      border-bottom-width 80ms ease-out,
+      box-shadow 80ms ease-out;
+  }
+
+  /* Moves down 4 and loses 4 from the front edge, so the bottom stays put. */
+  .keycap[data-pressed] .keycap-cap {
+    border-bottom-width: calc(3 * var(--u));
+    transform: translateY(calc(4 * var(--u)));
+  }
+}
