@@ -15,7 +15,7 @@ export default function Home() {
         <nav className="flex flex-wrap gap-3 text-sm">
           <Link
             href="/"
-            className="rounded-full bg-accent px-4 py-2 font-medium text-white transition hover:opacity-90"
+            className="rounded-full bg-accent px-4 py-2 font-medium text-on-accent transition hover:bg-accent-hover"
           >
             Sit at my desk
           </Link>
@@ -64,7 +64,7 @@ export default function Home() {
               <div className="flex items-baseline justify-between gap-4">
                 <h3 className="text-lg font-medium">
                   {project.href ? (
-                    <a href={project.href} className="hover:text-accent">
+                    <a href={project.href} className="underline-offset-4 hover:underline">
                       {project.name} ↗
                     </a>
                   ) : (
@@ -76,7 +76,7 @@ export default function Home() {
               {(project.app ?? project.demo) && (
                 <a
                   href={project.app ?? project.demo}
-                  className="mt-3 inline-block text-sm font-medium text-accent underline underline-offset-4"
+                  className="mt-3 inline-block text-sm font-medium text-accent underline underline-offset-4 hover:text-accent-hover"
                 >
                   {project.app ? `Open ${project.name} →` : "Try the live demo →"}
                 </a>
@@ -105,7 +105,7 @@ export default function Home() {
           The best way to reach me is{" "}
           <a
             href={`mailto:${site.links.email}`}
-            className="text-accent underline underline-offset-4"
+            className="text-accent underline underline-offset-4 hover:text-accent-hover"
           >
             {site.links.email}
           </a>
@@ -121,7 +121,7 @@ export default function Home() {
 }
 
 const pill =
-  "rounded-full border border-border px-4 py-2 transition hover:border-accent hover:text-accent";
+  "rounded-full border border-muted px-4 py-2 transition hover:border-accent hover:bg-card";
 
 function Section({
   title,

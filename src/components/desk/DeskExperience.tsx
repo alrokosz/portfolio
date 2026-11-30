@@ -26,6 +26,9 @@ const hints: Record<ViewId, string> = {
   dog: site.dog.blurb,
 };
 
+// A dark ring behind the light focus outline, so it shows up over the bright room.
+const focusRing = "focus-visible:ring-7 focus-visible:ring-background";
+
 export function DeskExperience() {
   const [view, setView] = useState<ViewId>("seated");
 
@@ -60,7 +63,7 @@ export function DeskExperience() {
         </div>
         <Link
           href="/simple"
-          className="pointer-events-auto shrink-0 rounded-full bg-black/55 px-4 py-2 text-sm text-white backdrop-blur hover:bg-black/75"
+          className={`pointer-events-auto shrink-0 rounded-full bg-black/55 px-4 py-2 text-sm text-white backdrop-blur hover:bg-black/75 ${focusRing}`}
         >
           Simple version
         </Link>
@@ -70,7 +73,7 @@ export function DeskExperience() {
         <div className="absolute inset-x-0 bottom-0 z-20 flex justify-center gap-3 p-4 sm:p-6">
           <button
             onClick={() => setView("seated")}
-            className="rounded-full bg-black/65 px-5 py-2.5 text-sm text-white backdrop-blur hover:bg-black/80"
+            className={`rounded-full bg-black/65 px-5 py-2.5 text-sm text-white backdrop-blur hover:bg-black/80 ${focusRing}`}
           >
             ← Back to desk <span className="text-white/50">(Esc)</span>
           </button>
@@ -79,7 +82,7 @@ export function DeskExperience() {
               href={site.links.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="rounded-full bg-[#fb923c] px-5 py-2.5 text-sm font-medium text-black hover:opacity-90"
+              className={`rounded-full bg-accent px-5 py-2.5 text-sm font-medium text-on-accent hover:bg-accent-hover ${focusRing}`}
             >
               Download PDF
             </a>
