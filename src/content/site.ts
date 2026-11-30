@@ -8,6 +8,8 @@ export type Project = {
   description: string;
   tech: string[];
   href: string;
+  /** the icon on its tab on the monitor; tabs without one get a globe */
+  icon?: string;
   /** a screenshot shown on the monitor */
   image?: string;
   /** a working copy of the UI, small enough to run in an iframe on the monitor */
@@ -122,6 +124,7 @@ export const site = {
         "When and where to walk the dog in Minneapolis's North Loop: building and tree shade from LiDAR, sidewalk temperatures through the day, and walks routed to keep paws comfortable. An animation-heavy React app built on one Motion value for the time of day.",
       tech: ["TypeScript", "React", "Motion", "MapLibre", "Web Workers", "LiDAR"],
       href: "https://github.com/alrokosz/pawpath",
+      icon: "/pawpath/favicon.svg", // comes from Pawpath itself, like the rest of /pawpath
       image: "/projects/pawpath.jpg",
       // Its own Vercel project; next.config.ts forwards /pawpath to it.
       app: "/pawpath",
@@ -131,6 +134,7 @@ export const site = {
       description:
         'Spoiler-safe "previously on" segments for long-running podcasts: AI-written, narrated recaps spliced into a private copy of the feed in Apple Podcasts.',
       tech: ["TypeScript", "Claude API", "Text-to-speech", "RSS"],
+      icon: "/projects/podcast-recaps-icon.svg",
       // Optional: add `image: "/projects/podcast-recaps.png"` to show a screenshot on the monitor.
       href: "https://github.com/alrokosz/podcast-recaps",
       // A working copy of the real UI with a fake backend, synced from the
