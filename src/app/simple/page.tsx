@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { KeycapAnchor, KeycapLink } from "@/components/Keycap";
 import { site } from "@/content/site";
 
 export default function Home() {
@@ -12,25 +12,14 @@ export default function Home() {
         <p className="text-xl text-muted">
           {site.role}. {site.tagline}
         </p>
-        <nav className="flex flex-wrap gap-3 text-sm">
-          <Link
-            href="/"
-            className="rounded-full bg-accent px-4 py-2 font-medium text-on-accent transition hover:bg-accent-hover"
-          >
+        <nav className="flex flex-wrap gap-4">
+          <KeycapLink href="/" variant="main">
             Sit at my desk
-          </Link>
-          <a href={site.links.resume} className={pill}>
-            Resume
-          </a>
-          <a href={site.links.github} className={pill}>
-            GitHub
-          </a>
-          <a href={site.links.linkedin} className={pill}>
-            LinkedIn
-          </a>
-          <a href={`mailto:${site.links.email}`} className={pill}>
-            Email
-          </a>
+          </KeycapLink>
+          <KeycapAnchor href={site.links.resume}>Resume</KeycapAnchor>
+          <KeycapAnchor href={site.links.github}>GitHub</KeycapAnchor>
+          <KeycapAnchor href={site.links.linkedin}>LinkedIn</KeycapAnchor>
+          <KeycapAnchor href={`mailto:${site.links.email}`}>Email</KeycapAnchor>
         </nav>
       </header>
 
@@ -119,9 +108,6 @@ export default function Home() {
     </main>
   );
 }
-
-const pill =
-  "rounded-full border border-muted px-4 py-2 transition hover:border-accent hover:bg-card";
 
 function Section({
   title,

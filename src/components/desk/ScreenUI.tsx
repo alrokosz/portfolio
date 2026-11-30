@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { KeycapAnchor } from "@/components/Keycap";
 import { site, type Project } from "@/content/site";
 
 // What's on the monitor: a browser window with one tab per project.
@@ -144,32 +145,30 @@ function ProjectPage({ project }: { project: Project }) {
             </li>
           ))}
         </ul>
-        <div className="mt-8 flex flex-wrap gap-3">
+        <div className="mt-8 flex flex-wrap gap-5">
           {project.app && (
             // Opens in its own tab: the app is a full-screen map with its own WebGL, too heavy
             // to run inside the 3D scene.
-            <a
+            <KeycapAnchor
+              variant="main"
+              large
               href={project.app}
               target="_blank"
               rel="noopener"
-              className="inline-block rounded-full bg-accent px-6 py-3 text-lg font-medium text-on-accent hover:bg-accent-hover"
             >
               Open {project.name} ↗
-            </a>
+            </KeycapAnchor>
           )}
           {project.href && (
-            <a
+            <KeycapAnchor
+              variant={project.app ? "secondary" : "main"}
+              large
               href={project.href}
               target="_blank"
               rel="noopener noreferrer"
-              className={
-                project.app
-                  ? "inline-block rounded-full border border-muted px-6 py-3 text-lg hover:border-accent hover:bg-card"
-                  : "inline-block rounded-full bg-accent px-6 py-3 text-lg font-medium text-on-accent hover:bg-accent-hover"
-              }
             >
               View on GitHub ↗
-            </a>
+            </KeycapAnchor>
           )}
         </div>
       </div>
@@ -198,24 +197,24 @@ function AboutPage() {
           <p key={p}>{p}</p>
         ))}
       </div>
-      <div className="mt-8 flex gap-3 text-lg">
+      <div className="mt-6 flex gap-5">
         {[
           ["GitHub", site.links.github],
           ["LinkedIn", site.links.linkedin],
           ["Email", `mailto:${site.links.email}`],
         ].map(([label, href]) => (
-          <a
+          <KeycapAnchor
             key={label}
+            large
             href={href}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-muted px-5 py-2 hover:border-accent hover:bg-card"
           >
             {label}
-          </a>
+          </KeycapAnchor>
         ))}
       </div>
-      <p className="mt-10 text-base text-muted">
+      <p className="mt-6 text-base text-muted">
         My projects are in the tabs above. My resume is the paper on the desk.
       </p>
     </article>
