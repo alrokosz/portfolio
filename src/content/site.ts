@@ -144,6 +144,7 @@ export const site = {
     },
   ] as Project[],
 
+
   links: {
     email: "alrokosz@gmail.com",
     github: "https://github.com/alrokosz",

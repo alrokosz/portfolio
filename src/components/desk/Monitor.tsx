@@ -1,7 +1,8 @@
 "use client";
 
-import { RoundedBox } from "@react-three/drei";
+import { Suspense } from "react";
 import { DeferredHtml } from "./DeferredHtml";
+import { ReflectiveModel } from "./DeskModels";
 import { SCREEN, layout } from "./layout";
 import { ScreenUI, SCREEN_PX } from "./ScreenUI";
 
@@ -11,39 +12,17 @@ import { ScreenUI, SCREEN_PX } from "./ScreenUI";
 const distanceFactor = (SCREEN.width / SCREEN_PX.width) * 400;
 
 export function Monitor({ interactive }: { interactive: boolean }) {
-  const { screenY } = layout.monitor;
-  const outerW = SCREEN.width + SCREEN.bezel * 2;
-  const outerH = SCREEN.height + SCREEN.bezel * 2;
+  const { position, lowered, screenY, screenZ } = layout.monitor;
 
   return (
-    <group position={layout.monitor.position}>
-      {/* base and neck */}
-      <mesh position={[0, 0.006, 0.02]} castShadow receiveShadow>
-        <boxGeometry args={[0.24, 0.012, 0.18]} />
-        <meshStandardMaterial color="#3a3a3a" metalness={0.5} roughness={0.4} />
-      </mesh>
-      <mesh position={[0, 0.12, -0.04]} castShadow>
-        <boxGeometry args={[0.05, 0.24, 0.02]} />
-        <meshStandardMaterial color="#3a3a3a" metalness={0.5} roughness={0.4} />
-      </mesh>
-
-      <group position={[0, screenY, 0]}>
-        <RoundedBox
-          args={[outerW, outerH, SCREEN.depth]}
-          radius={0.008}
-          smoothness={3}
-          castShadow
-        >
-          <meshStandardMaterial color="#141414" roughness={0.5} />
-        </RoundedBox>
-        {/* dark panel behind the DOM, visible while it loads */}
-        <mesh position={[0, 0, SCREEN.depth / 2 + 0.0005]}>
-          <planeGeometry args={[SCREEN.width, SCREEN.height]} />
-          <meshBasicMaterial color="#0b0b0c" />
-        </mesh>
+    <group position={position}>
+      <Suspense fallback={null}>
+        <ReflectiveModel name="lg-monitor.glb" lowerHead={lowered} />
+      </Suspense>
+      <group position={[0, screenY, screenZ]}>
         <DeferredHtml
           transform
-          position={[0, 0, SCREEN.depth / 2 + 0.001]}
+          position={[0, 0, 0.001]}
           distanceFactor={distanceFactor}
           zIndexRange={[10, 0]}
           pointerEvents={interactive ? "auto" : "none"}
