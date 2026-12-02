@@ -71,13 +71,9 @@ In Vercel, the production branch is set under Project → Settings → Environme
 
 The code is MIT licensed (see [LICENSE](LICENSE)). That covers the code only, not:
 
-- the 3D models in `public/models/`. Apart from the mouse, those in `public/models/desk/` were made
-  for this site, as were `drawers.glb`, `aiden.glb`, `coravin.glb` and `thermometer.glb` in the pile
-  and the texture in `public/textures/`. They have no brand logos. `public/models/desk/mx-vertical.glb`
-  is a modified version of
-  ["LOGITECH MX VERTICAL MOUSE"](https://sketchfab.com/3d-models/logitech-mx-vertical-mouse-ab3c05e72e7c46d39411478431b1d771)
-  by arc98tect, licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and credited
-  on the site (`credits` in `src/content/site.ts`). The other pile models belong to their respective
+- the 3D models in `public/models/`. Those in `public/models/desk/` were made for this site, as were
+  `drawers.glb`, `aiden.glb`, `coravin.glb` and `thermometer.glb` in the pile and the texture in
+  `public/textures/`. They have no brand logos. The other pile models belong to their respective
   creators,
 - the resume, photos and personal content (in `public/` and `src/content/`).
 - third-party files such as the Draco decoder in `public/draco/` (Apache 2.0, by Google).

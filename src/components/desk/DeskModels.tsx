@@ -66,13 +66,11 @@ export function ReflectiveModel({
   return <primitive object={model} />;
 }
 
-// "LOGITECH MX VERTICAL MOUSE" by arc98tect, CC BY 4.0, modified:
-// https://sketchfab.com/3d-models/logitech-mx-vertical-mouse-ab3c05e72e7c46d39411478431b1d771
-// Its credit is shown on the site (credits in src/content/site.ts).
+// Logitech MX Master 4 in graphite, nose toward the monitor.
 export function Mouse() {
   return (
     <group position={layout.mouse.position}>
-      <ReflectiveModel name="mx-vertical.glb" />
+      <ReflectiveModel name="mx-master.glb" />
     </group>
   );
 }
@@ -170,7 +168,7 @@ export function Cable() {
 
 for (const name of [
   "lg-monitor.glb",
-  "mx-vertical.glb",
+  "mx-master.glb",
   "macbook-m5.glb",
   "usb-c-plug.glb",
   "hdmi-plug.glb",

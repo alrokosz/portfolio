@@ -91,13 +91,6 @@ export function DeskExperience() {
           )}
         </div>
       )}
-
-      <a
-        href="/simple#credits"
-        className={`absolute bottom-2 right-3 z-20 rounded px-1.5 py-0.5 text-xs text-white/70 underline-offset-2 hover:text-white hover:underline ${focusRing}`}
-      >
-        Credits
-      </a>
     </main>
   );
 }

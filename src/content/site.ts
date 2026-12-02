@@ -144,19 +144,6 @@ export const site = {
     },
   ] as Project[],
 
-  // Credits for third-party work shown in the room. Listed on /simple#credits,
-  // which the "Credits" link over the room opens.
-  credits: [
-    {
-      title: "LOGITECH MX VERTICAL MOUSE",
-      creator: "arc98tect",
-      href: "https://sketchfab.com/3d-models/logitech-mx-vertical-mouse-ab3c05e72e7c46d39411478431b1d771",
-      license: "CC BY 4.0",
-      licenseHref: "https://creativecommons.org/licenses/by/4.0/",
-      changes:
-        "Resized, rotated and simplified, with its logo removed and its light dimmed.",
-    },
-  ],
 
   links: {
     email: "alrokosz@gmail.com",
