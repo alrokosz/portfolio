@@ -23,7 +23,8 @@ the dog. `/simple` is a plain text version for anyone who wants the quick read.
 - `src/components/desk/ResumePaper.tsx`: the resume sheet.
 - `src/components/desk/Office.tsx`: the den (walls, floor, ceiling light, sized from the floor plan in `ROOM`) and desk props.
 - `src/components/desk/DogBed.tsx`: the dog bed in the corner right of the desk, with a placeholder dog.
-- `public/models/desk.glb`: the IKEA MITTZON 55" desk; `desk-lamp.glb`: the globe lamp (Draco-compressed; decoder in `public/draco`).
+- `public/models/desk/`: the desk and everything on it or above it: monitor, laptop, mouse, keyboard, mug, cable plugs and the pennant (Draco-compressed; decoder in `public/draco`).
+- `public/textures/cable-braid.webp`: the braided cable's bump texture.
 - `src/content/pile.ts`: the pile of models behind the sliding door, in the "under construction" area (`src/components/desk/Construction.tsx`).
 - `public/models/pile/`: the pile's `.glb` files.
 - `public/resume.pdf`, `public/dog.jpg`: add these.
@@ -70,7 +71,9 @@ In Vercel, the production branch is set under Project → Settings → Environme
 
 The code is MIT licensed (see [LICENSE](LICENSE)). That covers the code only, not:
 
-- the 3D models in `public/models/` (some are © Inter IKEA Systems B.V.; the rest belong to their
-  respective creators),
+- the 3D models in `public/models/`. Those in `public/models/desk/` were made for this site, as were
+  `drawers.glb`, `aiden.glb`, `coravin.glb` and `thermometer.glb` in the pile and the texture in
+  `public/textures/`. They have no brand logos. The other pile models belong to their respective
+  creators,
 - the resume, photos and personal content (in `public/` and `src/content/`).
 - third-party files such as the Draco decoder in `public/draco/` (Apache 2.0, by Google).

@@ -2,6 +2,8 @@
 
 import { Suspense, useMemo } from "react";
 import { CanvasTexture, DoubleSide, SRGBColorSpace } from "three";
+import { useGLTF } from "@react-three/drei";
+import { Cable, Laptop, Mouse } from "./DeskModels";
 import { Model } from "./Model";
 import { DOORWAY, layout, ROOM } from "./layout";
 
@@ -229,76 +231,56 @@ function Wall({
 export function DeskProps() {
   return (
     <group>
-      <Keyboard />
-      <Mouse />
-      <Mug />
-      <Lamp />
+      <Suspense fallback={null}>
+        <Keyboard />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Pennant />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Mouse />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Laptop />
+        <Cable />
+      </Suspense>
+      <Suspense fallback={null}>
+        <Mug />
+      </Suspense>
       <Plant />
     </group>
   );
 }
 
+const KEYBOARD_URL = "/models/desk/voyager.glb";
+const PENNANT_URL = "/models/desk/pennant.glb";
+const MUG_URL = "/models/desk/mug.glb";
+
 function Keyboard() {
   return (
     <group position={layout.keyboard.position}>
-      <mesh position={[0, 0.008, 0]} castShadow>
-        <boxGeometry args={[0.44, 0.016, 0.14]} />
-        <meshStandardMaterial color="#d9d9d9" />
-      </mesh>
-      <mesh position={[0, 0.0165, 0]}>
-        <boxGeometry args={[0.41, 0.002, 0.115]} />
-        <meshStandardMaterial color="#f4f4f4" />
-      </mesh>
+      <Model url={KEYBOARD_URL} />
     </group>
   );
 }
 
-function Mouse() {
+function Pennant() {
   return (
-    <mesh
-      position={[
-        layout.mouse.position[0],
-        layout.mouse.position[1] + 0.012,
-        layout.mouse.position[2],
-      ]}
-      scale={[0.032, 0.014, 0.055]}
-      castShadow
-    >
-      <sphereGeometry args={[1, 24, 16]} />
-      <meshStandardMaterial color="#e8e8e8" />
-    </mesh>
+    <group position={layout.pennant.position}>
+      <Model url={PENNANT_URL} />
+    </group>
   );
 }
 
+useGLTF.preload(KEYBOARD_URL, "/draco/");
+useGLTF.preload(PENNANT_URL, "/draco/");
+useGLTF.preload(MUG_URL, "/draco/");
+
+// White mug of coffee with the handle toward +x.
 function Mug() {
   return (
     <group position={layout.mug.position}>
-      <mesh position={[0, 0.05, 0]} castShadow>
-        <cylinderGeometry args={[0.04, 0.037, 0.1, 32]} />
-        <meshStandardMaterial color="#c2410c" />
-      </mesh>
-      <mesh position={[0.045, 0.05, 0]} rotation-z={Math.PI / 2}>
-        <torusGeometry args={[0.022, 0.007, 12, 24]} />
-        <meshStandardMaterial color="#c2410c" />
-      </mesh>
-    </group>
-  );
-}
-
-function Lamp() {
-  return (
-    <group position={layout.lamp.position} rotation-y={0.4}>
-      <Suspense fallback={null}>
-        <Model url="/models/desk-lamp.glb" glow="#ffd9a8" />
-      </Suspense>
-      {/* the bulb, under the shade */}
-      <pointLight
-        position={[0, 0.17, 0.02]}
-        intensity={0.6}
-        distance={1.4}
-        decay={1.5}
-        color="#ffbe7a"
-      />
+      <Model url={MUG_URL} />
     </group>
   );
 }

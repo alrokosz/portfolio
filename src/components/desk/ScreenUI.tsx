@@ -15,7 +15,7 @@ import { site, type Project } from "@/content/site";
 
 // What's on the monitor: a browser window with one tab per project.
 // Sized in CSS pixels; Monitor.tsx scales it to fit the 3D screen.
-export const SCREEN_PX = { width: 1200, height: 680 };
+export const SCREEN_PX = { width: 1200, height: 675 };
 
 type Tab = { title: string; url: string; icon?: string; project?: Project };
 

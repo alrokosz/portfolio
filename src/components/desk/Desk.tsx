@@ -3,9 +3,9 @@
 import { useGLTF } from "@react-three/drei";
 import { Model } from "./Model";
 
-// IKEA MITTZON 55" (140 x 60 cm). Its origin is floor level, centered, which
-// matches DESK in layout.ts.
-const url = "/models/desk.glb";
+// An original 140 x 60 cm desk with its origin on the floor, in the middle,
+// which matches DESK in layout.ts.
+const url = "/models/desk/desk.glb";
 
 export function Desk() {
   return <Model url={url} />;

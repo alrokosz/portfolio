@@ -21,11 +21,12 @@ export type PileItem = {
 
 export const pile: PileItem[] = [
   {
-    // IKEA ALEX drawer unit, tipped over on its side
-    url: "/models/pile/alex-drawers.glb",
+    // Drawer unit, tipped over on its side.
+    url: "/models/pile/drawers.glb",
     size: 0.7,
     position: [0, 0, 0],
-    rotation: [0, -0.2, Math.PI / 2],
+    // Turned so the drawer fronts face the doorway.
+    rotation: [0, Math.PI - 0.2, Math.PI / 2],
   },
   {
     url: "/models/pile/dog-buck.glb",
@@ -50,6 +51,28 @@ export const pile: PileItem[] = [
     size: 0.75,
     position: [-0.4, 0, -0.55],
     rotation: [0, Math.PI + 0.6, 0],
+  },
+  {
+    // Fellow Aiden coffee maker, with its carafe
+    url: "/models/pile/aiden.glb",
+    size: 0.305,
+    position: [0.27, 0, -0.5],
+    // Front toward the doorway.
+    rotation: [0, Math.PI + 0.35, 0],
+  },
+  {
+    // Coravin Timeless Three, on top of the drawer unit
+    url: "/models/pile/coravin.glb",
+    size: 0.215,
+    position: [0.27, 0.36, -0.05],
+    rotation: [0, Math.PI - 1.1, 0],
+  },
+  {
+    // Etekcity Lasergrip 774 thermometer, lying on its side
+    url: "/models/pile/thermometer.glb",
+    size: 0.156,
+    position: [0.0, 0, -0.66],
+    rotation: [0, Math.PI - 0.6, Math.PI / 2],
   },
   {
     // Steelcase Leap chair
