@@ -102,6 +102,32 @@ export default function Home() {
         </p>
       </Section>
 
+      <section id="credits" className="mt-20 scroll-mt-8">
+        <h2 className="mb-6 font-mono text-sm uppercase tracking-wider text-muted">
+          Credits
+        </h2>
+        <ul className="flex flex-col gap-3 text-muted">
+          {site.credits.map((c) => (
+            <li key={c.href}>
+              <a
+                href={c.href}
+                className="text-foreground underline underline-offset-4 hover:text-accent-hover"
+              >
+                &ldquo;{c.title}&rdquo;
+              </a>{" "}
+              by {c.creator}, licensed under{" "}
+              <a
+                href={c.licenseHref}
+                className="underline underline-offset-4 hover:text-accent-hover"
+              >
+                {c.license}
+              </a>
+              . {c.changes}
+            </li>
+          ))}
+        </ul>
+      </section>
+
       <footer className="mt-24 font-mono text-xs text-muted">
         {site.name} · Built with Next.js and three.js
       </footer>

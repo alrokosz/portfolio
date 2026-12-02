@@ -6,8 +6,8 @@ import { Euler, Vector3 } from "three";
 
 export type Vec3 = [number, number, number];
 
-// Measured from public/models/desk.glb.
-export const DESK = { width: 1.4, depth: 0.6, height: 0.75 }; // MITTZON 55"
+// The desk model is built to these sizes.
+export const DESK = { width: 1.4, depth: 0.6, height: 0.75 };
 const TOP = DESK.height; // y of the desk surface
 
 // The den, from the apartment floor plan (7'5" x 7'8"). Sitting at the desk
@@ -49,25 +49,48 @@ export const CONSTRUCTION = {
   far: ROOM.front + 2.6,
 };
 
-export const SCREEN = { width: 0.6, height: 0.34, bezel: 0.012, depth: 0.025 };
+// The lit part of the 27" LG 27UP650K-W, from its pixel size.
+export const SCREEN = { width: 0.5967, height: 0.3357 };
+
+// How far the monitor is lowered from the top of its 0.11 m height range.
+const MONITOR_LOWERED = 0.0635;
 
 export const layout = {
-  monitor: { position: [0, TOP, -0.16] as Vec3, screenY: 0.33 },
+  // screenY and screenZ are the middle of the screen, from the stand's column.
+  monitor: {
+    position: [0, TOP, -0.262] as Vec3,
+    lowered: MONITOR_LOWERED,
+    screenY: 0.3935 - MONITOR_LOWERED,
+    screenZ: 0.1425,
+    // The surface around the first HDMI port, on the back.
+    hdmi: [-0.0849, 0.3962 - MONITOR_LOWERED, 0.109] as Vec3,
+  },
+  laptop: {
+    position: [0.53, TOP, 0.03] as Vec3,
+    rotationY: -0.12,
+    // Where the cable meets its plug, from the middle of the laptop's base. The
+    // plug goes into the back port on the left side.
+    plug: [-0.184, 0.0092, -0.0643] as Vec3,
+  },
   paper: {
     position: [-0.42, TOP + 0.0006, 0.12] as Vec3,
     rotationY: 0.12,
     size: [0.216, 0.279] as [number, number], // US letter
   },
   photo: {
-    position: [0.44, TOP, -0.1] as Vec3,
-    rotation: new Euler(-0.17, -0.45, 0, "YXZ"),
+    position: [-0.52, TOP, -0.07] as Vec3,
+    rotation: new Euler(-0.17, 0.45, 0, "YXZ"),
     size: [0.14, 0.19] as [number, number],
   },
-  lamp: { position: [-0.54, TOP, -0.17] as Vec3 },
-  plant: { position: [0.6, TOP, -0.2] as Vec3 },
-  keyboard: { position: [0, TOP, 0.08] as Vec3 },
-  mouse: { position: [0.32, TOP, 0.1] as Vec3 },
-  mug: { position: [0.52, TOP, 0.12] as Vec3 },
+  plant: { position: [0.62, TOP, -0.22] as Vec3 },
+  // ZSA Voyager. The model's origin is the middle of the front edge between
+  // the halves; the keys reach 0.106 m back from it and the cables further.
+  keyboard: { position: [0, TOP, 0.15] as Vec3 },
+  // Arizona Wildcats pennant, on the wall the desk faces, above the monitor.
+  // The model's origin is the middle of its back.
+  pennant: { position: [0, 1.52, ROOM.back + 0.002] as Vec3 },
+  mouse: { position: [0.29, TOP, 0.12] as Vec3 },
+  mug: { position: [-0.275, TOP, -0.075] as Vec3 },
   // In the gap between the desk and the north wall.
   dogBed: {
     position: [(DESK.width / 2 + ROOM.right) / 2, 0, ROOM.back + 0.36] as Vec3,
@@ -100,7 +123,7 @@ export const focusViews: Record<Exclude<ViewId, "seated">, FocusView> = {
     center: new Vector3(
       layout.monitor.position[0],
       layout.monitor.position[1] + layout.monitor.screenY,
-      layout.monitor.position[2],
+      layout.monitor.position[2] + layout.monitor.screenZ,
     ),
     normal: new Vector3(0, 0, 1),
     size: [SCREEN.width + 0.04, SCREEN.height + 0.04],
